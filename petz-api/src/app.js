@@ -10,7 +10,7 @@ const errorMiddleware = require('./middlewares/error.middleware');
 
 const app = express();
 
-// Middleware
+
 app.use(cors({
   origin: ['http://localhost:3001', 'http://localhost:3002'],
   credentials: true,
@@ -19,15 +19,12 @@ app.use(express.json());
 app.use(cors());
 app.use(express.urlencoded({ extended: true }));
 
-// 3. Servir arquivos estáticos (Essencial para as fotos aparecerem no navegador)
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
-// Basic health check route
 app.get('/', (req, res) => {
   res.json({ message: 'Petz API is working!' });
 });
 
-// Routes
 app.use('/api/users', usersRoutes);
 app.use('/api/pets', petsRoutes);
 app.use('/api/auth', authRoutes);
